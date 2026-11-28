@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5f0"><meta name="description" content="Capture ideas anywhere, even offline.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+  <title>Little Ideas</title>
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✳</div><div><strong>Little Ideas</strong><small>your mind, made lighter</small></div></div>
+      <button class="new-button" id="newNote"><span>＋</span> New idea</button>
+      <div class="nav-label">YOUR SPACE</div>
+      <button class="nav-item active" data-filter="all"><span>▤</span> All ideas <span class="count" id="noteCount">0</span></button>
+      <button class="nav-item" data-filter="starred"><span>☆</span> Starred</button>
+      <div class="sidebar-bottom"><div class="sync-dot" id="syncDot"></div><span id="syncText">Saved on this device</span><button id="installButton" hidden>Install app</button></div>
+    </aside>
+    <section class="workspace">
+      <header class="topbar"><div class="crumb">My ideas <span>·</span> <span id="statusLabel">All ideas</span></div><div class="top-actions"><span class="offline-pill" id="connection"><i></i> Ready offline</span><button class="avatar" aria-label="Account">A</button></div></header>
+      <div class="content">
+        <section class="list-pane"><div class="list-heading"><div><p class="eyebrow">A place to begin</p><h1>Your ideas</h1></div><button class="icon-button mobile-new" id="newNoteMobile" aria-label="New idea">＋</button></div><label class="search"><span>⌕</span><input id="search" placeholder="Find an idea..."></label><div id="noteList" class="note-list"></div><div id="emptyList" class="empty-list"><div class="empty-art">✦</div><strong>Your next idea starts here</strong><p>Catch a thought before it floats away.</p><button id="emptyNew">Write your first idea</button></div></section>
+        <section class="editor-pane" id="editorPane"><div class="editor-empty"><div class="sun">☼</div><h2>Make room for a thought.</h2><p>Pick an idea to keep going, or start a fresh one.</p><button class="new-button" id="emptyEditorNew">＋ New idea</button></div></section>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="aiDialog"><form method="dialog" class="ai-card"><button class="close" aria-label="Close">×</button><div class="ai-spark">✦</div><p class="eyebrow">A LITTLE HELP</p><h2>Write it with AI</h2><p class="ai-copy">Tell your writing assistant what you want to say. Your idea stays saved on this device, even when you’re offline.</p><textarea id="aiPrompt" placeholder="What do you want help writing? For example: turn this thought into a short message..."></textarea><div class="ai-foot"><span id="aiAvailability">AI help needs internet and an AI connection.</span><button class="primary" id="aiGenerate" type="button">Create a draft <span>↗</span></button></div><div class="ai-result" id="aiResult" hidden></div></form></dialog>
+  <script src="app.js"></script>
+</body></html>
